@@ -1,0 +1,34 @@
+# Port de Emulação de Ray Tracing (RADV -> Intel Iris Xe / Tiger Lake G7)
+
+Este projeto é um **port experimental** da emulação de Ray Tracing via software (inspirada no RADV) para o driver Vulkan **Intel ANV (Mesa)**, focado em GPUs **Intel Iris Xe (Tiger Lake G7 / Gen12)** que não possuem hardware dedicado para Ray Tracing.
+
+O port foi desenvolvido de forma independente (sozinho) e ainda está em fase de testes. Já foi testado na prática com **Indiana Jones and the Great Circle** (*Indiana Jones e o Grande Círculo*), iniciando e rodando sem erros aparentes, o que mostra que a base já está funcional.
+
+## 🚧 Status e Próximos Passos
+- **Estado atual:** Emulação funcional de pipelines de Ray Tracing (`VK_KHR_ray_tracing_pipeline`) e Ray Queries (`VK_KHR_ray_query`) via Compute Shaders, com travessia de BVH em software otimizada para Gen12.
+- **Em desenvolvimento:** Pretendo adicionar suporte a mais recursos e jogos aos poucos. Como estou trabalhando sozinho no projeto, novas implementações podem levar algum tempo.
+- **Feedback e Bugs:** Se você testar e encontrar algum erro ou tela preta em outros jogos, abra uma *Issue* reportando o problema para que eu possa investigar, testar e consertar.
+
+## ⬇️ Downloads (Versão Mais Recente)
+Baixe os arquivos da versão atual na aba [Releases](https://github.com) ou pelos links diretos abaixo:
+- **Patch completo (recomendado):** [anv-emulated-rt-iris-xe.patch](https://github.com)
+- **Arquivos-fonte modificados:** [anv-emulated-rt-iris-xe-files.tar.gz](https://github.com)
+
+## 🛠️ Como Compilar e Usar (Linux)
+```bash
+git clone https://freedesktop.org mesa-anv-rt
+cd mesa-anv-rt
+git apply anv-emulated-rt-iris-xe.patch
+
+meson setup build-rt --prefix="\$HOME/mesa-anv-rt/install" \
+  -Dplatforms=x11,wayland \
+  -Dgallium-drivers=iris \
+  -Dvulkan-drivers=intel \
+  -Dbuildtype=release
+ninja -C build-rt install
+```
+
+Para rodar um jogo na Steam (Proton) usando o driver customizado, adicione nas **Opções de Inicialização**:
+```bash
+VK_DRIVER_FILES="\(HOME/mesa-anv-rt/install/share/vulkan/icd.d/intel_icd.x86_64.json" VK_ICD_FILENAMES="\)HOME/mesa-anv-rt/install/share/vulkan/icd.d/intel_icd.x86_64.json" %command%
+```
