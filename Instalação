@@ -1,6 +1,6 @@
 # Como Instalar e Usar
 
-1. Baixe o código-fonte oficial do **Mesa** (pesquise pelo repositório oficial do Mesa 3D) e o arquivo **`anv-emulated-rt-iris-xe.patch`** na aba **Releases** aqui do repositório.
+1. Baixe o código-fonte oficial do **Mesa** (pesquise pelo repositório oficial do Mesa 3D) e o arquivo **`anv-emulated-rt-iris-xe.patch`** na aba **tags** aqui do repositório.
 
 2. Entre na pasta do código-fonte do Mesa pelo terminal e aplique o patch:
 ```bash
